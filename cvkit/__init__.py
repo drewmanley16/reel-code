@@ -1,9 +1,11 @@
 """Shared bits for the three builds: camera/video input, recording, text in Drew's reel style."""
 import json
 import os
+import queue
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 
 import cv2
@@ -87,11 +89,20 @@ class Recorder:
             h, w = frame.shape[:2]
             self.tmp = os.path.join(tempfile.mkdtemp(), "rec.avi")
             self.vw = cv2.VideoWriter(self.tmp, cv2.VideoWriter_fourcc(*"MJPG"), self.fps, (w, h))
-        self.vw.write(frame)
+            self.q = queue.Queue(120)               # saving runs on its own thread, so it can't slow the demo down
+            self.thread = threading.Thread(target=self._save, daemon=True)
+            self.thread.start()
+        self.q.put(frame.copy())
+
+    def _save(self):
+        while (f := self.q.get()) is not None:
+            self.vw.write(f)
 
     def close(self):
         if self.vw is None:
             return
+        self.q.put(None)
+        self.thread.join()
         self.vw.release()
         if shutil.which("ffmpeg"):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", self.tmp, "-c:v", "libx264", "-crf", "17",

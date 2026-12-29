@@ -35,7 +35,7 @@ Every app works three ways:
 - `python air_draw.py --source clip.mov --record out.mp4`: run on a video you filmed on your phone
 
 ## Flappy arms
-- Stand back until your head, elbows and wrists are in the shot. Raise your arms and push down to flap. The first flap starts it; flap again after a crash.
+- Stand back until your head, elbows and wrists are in the shot. Raise your arms and push down to flap. The first flap starts it. After a crash it resets by itself, so just flap again. It opens full screen with the game drawn over you; `--vertical` gives you 9:16 with the game below.
 - Keys: `E` easier gaps, `R` restart, `H` hide the skeleton, `SPACE` flap from the keyboard, `Q` quit and save
 
 How it works: YOLO11 pose finds your shoulders and wrists in every frame. When your wrists drop by half a shoulder width, that's a flap. Measuring in shoulder widths means it works near or far from the camera.
