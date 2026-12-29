@@ -15,7 +15,7 @@ Everything from [@drewisliving](https://instagram.com/drewisliving) you can buil
 | Build | What it does | Model |
 |---|---|---|
 | `air_draw.py` | Draw in the air with your finger, with neon glow. Rough circles, triangles, rectangles and lines snap to perfect ones | MediaPipe Hands (21 points per hand) |
-| `ghost_mode.py` | Makes you invisible, no green sheet. Whole body, clothes only (floating head), or a see-through Predator shimmer | MediaPipe selfie multiclass segmentation |
+| `ghost_mode.py` | Makes you invisible, no green screen. Whole body, clothes only (floating head), or a see-through Predator shimmer | MediaPipe selfie multiclass segmentation |
 | `flappy_arms.py` | Flappy Bird, but you flap your actual arms. Saves a vertical video: you on top, the game below | YOLO11 pose (17 body points) |
 | `object_detector.py` | Everything in view gets outlined, labelled and counted live | YOLO11 segmentation (80 object types) |
 
@@ -49,13 +49,14 @@ How it works: YOLO11 pose finds your shoulders and wrists in every frame. When y
 How it works: MediaPipe finds 21 points on your hand. The fingertip is smoothed so the line isn't shaky. Which fingers are up is worked out from joint distances to the wrist. When you lift the pen, the stroke is simplified (`approxPolyDP`): 3 corners becomes a triangle, 4 a rectangle, round and closed a circle.
 
 ## Ghost mode
-1. Step out of frame for 2 seconds so it learns the empty room.
+1. Run it and step ALL the way out of the shot. When the room is empty it takes a photo and dings.
 2. Step back in and press `SPACE`.
 - `1` GHOST: your whole body vanishes. `2` HEADLESS: only your clothes vanish. `3` PREDATOR: a see-through shimmer.
-- `M` shows what the AI sees (hair, skin, face and clothes in different colours). `B` re-learns the room. `Q` quits.
-- For a phone video: `python ghost_mode.py --source clip.mov --record out.mp4 --auto 3` vanishes at 3 seconds.
+- `M` shows what the AI sees. `B` takes the room photo again. `Q` quits.
+- Keep the camera still. More light helps.
+- For a phone video: leave the room empty for 2 seconds somewhere in the clip, then `python ghost_mode.py --source clip.mov --record out.mp4 --auto 5` vanishes at 5 seconds.
 
-How it works: a segmentation model labels every pixel as background, hair, skin, face or clothes. Anywhere it's sure nobody is standing, it updates a picture of the empty room. Then it swaps the "you" pixels for that picture. Any spot it has never seen gets filled in from the surroundings, which looks blurry, so step out first. Keep the camera still: it only works with a fixed camera.
+How it works: a segmentation model labels every pixel as background, hair, skin, face or clothes. The "you" pixels are swapped for the photo of the empty room. The photo's brightness is matched to every frame, and your shadow is replaced too, so there's no outline.
 
 ## Object detector
 - `python object_detector.py --only person cup laptop` shows just those.
