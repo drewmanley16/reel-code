@@ -8,7 +8,7 @@ Everything from [@drewisliving](https://instagram.com/drewisliving) you can buil
 | **GHOST** | `python ghost_mode.py` |
 | **DRAW** | `python air_draw.py` |
 | **DETECT** | `python object_detector.py` |
-| **FILES** | the 3 blank files in [`claude-3-files`](claude-3-files). Fill them in and put them in your project folder |
+| **FILES** | [`claude-3-files`](claude-3-files): fill in `examples.md`, `never.md` and `edits.md`. `CLAUDE.md` tells Claude to read them, and `profile.md` is a bonus. Put them all in your project folder |
 
 ## The builds
 
